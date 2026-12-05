@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>学生选题系统 · 功能介绍</title>
+    <title>学生选题系统 · 公正公开的课程设计选题平台</title>
     <style>
         /* ==================== 基础与变量 ==================== */
         :root {
@@ -16,6 +16,7 @@
             --purple: #af52de;
             --rose: #ff3b30;
             --amber: #ff9500;
+            --teal: #30d158;
             --text: #1d1d1f;
             --text-secondary: #6e6e73;
             --radius-lg: 28px;
@@ -127,13 +128,13 @@
             align-items: center;
             gap: 8px;
             padding: 8px 14px 8px 10px;
-           font-weight: 700;
+            font-weight: 700;
             font-size: 14px;
-           white-space: nowrap;
-          color: var(--text);
-          text-decoration: none;
-          cursor: pointer;
-}
+            white-space: nowrap;
+            color: var(--text);
+            text-decoration: none;
+            cursor: pointer;
+        }
 
         .nav-brand-icon {
             width: 28px; height: 28px;
@@ -381,6 +382,8 @@
         .flow-num--2 { color: var(--indigo); }
         .flow-num--3 { color: var(--purple); }
         .flow-num--4 { color: var(--green); }
+        .flow-num--5 { color: var(--amber); }
+        .flow-num--6 { color: var(--rose); }
 
         .flow-text strong {
             display: block;
@@ -428,6 +431,7 @@
         .feature-icon--amber { background: rgba(255,149,0,0.1); }
         .feature-icon--rose  { background: rgba(255,59,48,0.1); }
         .feature-icon--indigo{ background: rgba(94,92,230,0.1); }
+        .feature-icon--teal  { background: rgba(48,209,88,0.1); }
 
         .feature-card h3 {
             font-size: 17px;
@@ -697,6 +701,67 @@
             place-items: center;
         }
 
+        /* ==================== 统计卡片 ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .stat-card {
+            padding: 28px 24px;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-card--blue  .stat-value { color: var(--blue); }
+        .stat-card--green .stat-value { color: var(--green); }
+        .stat-card--purple .stat-value { color: var(--purple); }
+        .stat-card--amber .stat-value { color: var(--amber); }
+        .stat-card--rose  .stat-value { color: var(--rose); }
+        .stat-card--indigo .stat-value { color: var(--indigo); }
+        .stat-card--teal  .stat-value { color: var(--teal); }
+        .stat-card--gray  .stat-value { color: #8e8e93; }
+
+        /* ==================== 演示账号表格 ==================== */
+        .demo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .demo-table th,
+        .demo-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .demo-table th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .demo-table tr:last-child td { border-bottom: none; }
+        .demo-table td code { background: rgba(0,0,0,0.04); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
         /* ==================== Footer ==================== */
         footer {
             padding: 48px 0 56px;
@@ -746,6 +811,11 @@
             .role-grid { grid-template-columns: 1fr; }
             .stack-grid { grid-template-columns: repeat(2, 1fr); }
             .lan-wrap { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .round-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+            .round-badge { width: 54px; height: 54px; font-size: 22px; border-radius: 16px; }
+            .navbar { top: 10px; }
+            .nav-brand span { display: none; }
         }
 
         @media (max-width: 640px) {
@@ -753,10 +823,7 @@
             .container { padding: 0 18px; }
             .feature-grid { grid-template-columns: 1fr; }
             .stack-grid { grid-template-columns: 1fr 1fr; }
-            .round-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
-            .round-badge { width: 54px; height: 54px; font-size: 22px; border-radius: 16px; }
-            .navbar { top: 10px; }
-            .nav-brand span { display: none; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -791,11 +858,13 @@
       <span>学生选题系统</span>
     </a>
     <a class="nav-link active" href="#hero">概览</a>
-    <a class="nav-link" href="#features">功能亮点</a>
-    <a class="nav-link" href="#rounds">三轮流程</a>
+    <a class="nav-link" href="#features">核心功能</a>
+    <a class="nav-link" href="#rounds">三轮匹配</a>
+    <a class="nav-link" href="#innovations">创新设计</a>
     <a class="nav-link" href="#roles">角色权限</a>
-    <a class="nav-link" href="#stack">技术栈</a>
+    <a class="nav-link" href="#stack">技术架构</a>
     <a class="nav-link" href="#lan">局域网联机</a>
+    <a class="nav-link" href="#demo">演示体验</a>
 </nav>
 
 <!-- ==================== Hero ==================== -->
@@ -805,7 +874,7 @@
             <div class="hero-content">
                 <div class="hero-badge reveal">
                      <span class="hero-badge-dot"></span>
-                     随机序号 · 志愿分档 · 按序补选 · 人工调剂
+                     公开随机种子 · 三轮渐进匹配 · 匿名申诉 · 已修评价 · 零配置部署
                 </div>
                 <h1 class="hero-title reveal reveal-delay-1">
                     让选题<br>
@@ -813,11 +882,13 @@
                     且可复核
                 </h1>
                 <p class="hero-sub reveal reveal-delay-2">
-                    一套面向课程设计场景的局域网选题系统。公开随机种子、只追加审计日志、
-                    三轮渐进式匹配，把“暗箱操作”变成“可离线重放的确定性流程”。
+                    面向课程设计、毕业设计选题场景的局域网自托管系统。
+                    公开随机种子 + 确定性 Fisher-Yates 洗牌，三轮渐进式匹配（志愿分档 → 按序补选 → 人工调剂），
+                    支持年级优先/普通模式自由切换、实名/匿名申诉、已修课题评价、竞争度可视化排序，
+                    全程只追加审计日志，让每一个分配结果都可解释、可追溯、可离线重放。
                 </p>
                 <div class="hero-actions reveal reveal-delay-3">
-                    <a class="btn btn-primary" href="#features">了解功能 ↓</a>
+                    <a class="btn btn-primary" href="#features">了解核心功能 ↓</a>
                     <a class="btn btn-ghost" href="#rounds">查看匹配流程</a>
                 </div>
             </div>
@@ -827,28 +898,42 @@
                         <div class="flow-num flow-num--1">01</div>
                         <div class="flow-text">
                             <strong>公开随机序号</strong>
-                            <span>同一公开种子 → 同一洗牌顺序，全员可复核</span>
+                            <span>同一公开种子 → 同一洗牌顺序，全员可离线复核</span>
                         </div>
                     </div>
                     <div class="flow-step">
                         <div class="flow-num flow-num--2">02</div>
                         <div class="flow-text">
                             <strong>第一轮 · 志愿匹配</strong>
-                            <span>按志愿档位统一处理，同档按序号升序录取</span>
+                            <span>按档位统一处理，支持年级优先/普通模式切换</span>
                         </div>
                     </div>
                     <div class="flow-step">
                         <div class="flow-num flow-num--3">03</div>
                         <div class="flow-text">
                             <strong>第二轮 · 按序补选</strong>
-                            <span>未匹配学生按序号排队，限时选择剩余名额</span>
+                            <span>未匹配学生按年级+序号排队，限时选择剩余名额</span>
                         </div>
                     </div>
                     <div class="flow-step">
                         <div class="flow-num flow-num--4">04</div>
                         <div class="flow-text">
                             <strong>第三轮 · 人工调剂</strong>
-                            <span>教师/管理员兜底，全程写入审计日志</span>
+                            <span>教师/管理员兜底，调剂理由全程写入只追加审计</span>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num flow-num--5">05</div>
+                        <div class="flow-text">
+                            <strong>申诉与仲裁</strong>
+                            <span>支持匿名申诉，管理员列表脱敏，库中保留真实账号</span>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num flow-num--6">06</div>
+                        <div class="flow-text">
+                            <strong>已修评价</strong>
+                            <span>修过课的学生可评价，竞争度徽章辅助决策</span>
                         </div>
                     </div>
                 </div>
@@ -857,11 +942,51 @@
     </div>
 </section>
 
-<!-- ==================== 功能亮点 ==================== -->
+<!-- ==================== 核心指标 ==================== -->
+<section id="stats" style="padding-top: 48px;">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card glass reveal stat-card--blue">
+                <div class="stat-value">45</div>
+                <div class="stat-label">REST API 端点</div>
+            </div>
+            <div class="stat-card glass reveal reveal-delay-1 stat-card--green">
+                <div class="stat-value">12</div>
+                <div class="stat-label">数据表</div>
+            </div>
+            <div class="stat-card glass reveal reveal-delay-2 stat-card--purple">
+                <div class="stat-value">3</div>
+                <div class="stat-label">用户角色</div>
+            </div>
+            <div class="stat-card glass reveal reveal-delay-3 stat-card--amber">
+                <div class="stat-value">3</div>
+                <div class="stat-label">匹配轮次</div>
+            </div>
+            <div class="stat-card glass reveal stat-card--indigo">
+                <div class="stat-value">2</div>
+                <div class="stat-label">匹配模式可切换</div>
+            </div>
+            <div class="stat-card glass reveal reveal-delay-1 stat-card--rose">
+                <div class="stat-value">10</div>
+                <div class="stat-label">局域网联机接口</div>
+            </div>
+            <div class="stat-card glass reveal reveal-delay-2 stat-card--teal">
+                <div class="stat-value">26</div>
+                <div class="stat-label">自动化测试用例</div>
+            </div>
+            <div class="stat-card glass reveal reveal-delay-3 stat-card--gray">
+                <div class="stat-value">单服务</div>
+                <div class="stat-label">零额外依赖部署</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 核心功能 ==================== -->
 <section id="features">
     <div class="container">
         <div class="section-head reveal">
-            <div class="section-eyebrow">Features</div>
+            <div class="section-eyebrow">Core Features</div>
             <h2 class="section-title">为“公平选题”而设计的核心能力</h2>
             <p class="section-desc">
                 不只是“能选课”，而是让每一个分配结果都可解释、可追溯、可复现。
@@ -871,38 +996,56 @@
             <div class="feature-card glass reveal">
                 <div class="feature-icon feature-icon--blue">🎲</div>
                 <h3>公开种子随机序号</h3>
-                <p>基于 Fisher-Yates 洗牌，公开随机种子。任何人用相同种子即可离线重放出完全相同的序号，杜绝暗箱操作。</p>
+                <p>基于 Fisher-Yates 确定性洗牌，公开随机种子。任何人用相同种子即可离线重放出完全相同的序号，从源头杜绝暗箱操作。</p>
                 <span class="feature-tag">可复核性</span>
             </div>
             <div class="feature-card glass reveal reveal-delay-1">
                 <div class="feature-icon feature-icon--purple">📋</div>
                 <h3>志愿分档统一匹配</h3>
-                <p>先处理所有人的第一志愿，再处理第二志愿……同一档位内按随机序号升序录取，录满即止。规则对所有学生一致。</p>
+                <p>从第一志愿到最后一志愿逐档处理。同一档位内：年级优先模式按年级降序→序号升序；普通模式仅按序号升序。规则对所有学生一致，录满即止。</p>
                 <span class="feature-tag">公平匹配</span>
             </div>
             <div class="feature-card glass reveal reveal-delay-2">
                 <div class="feature-icon feature-icon--green">⏱️</div>
-                <h3>第二轮按序补选</h3>
-                <p>未匹配学生按随机序号依次限时选择剩余名额。超时或放弃自动跳过并顺延，避免流程卡死。</p>
+                <h3>第二轮按序限时补选</h3>
+                <p>未匹配学生按年级降序、随机序号升序排队，每人默认 300 秒。可 PICK 剩余名额、SKIP 放弃或超时 TIMEOUT 自动顺延，流程绝不卡死。</p>
                 <span class="feature-tag">兜底机制</span>
             </div>
             <div class="feature-card glass reveal reveal-delay-1">
                 <div class="feature-icon feature-icon--amber">🛠️</div>
                 <h3>人工调剂 + 全程留痕</h3>
-                <p>教师或管理员可对仍未匹配的学生进行人工调剂。每一次操作都写入只追加的审计日志，不可篡改。</p>
+                <p>教师仅能调剂到自己名下有余量课题，管理员可操作任意课题。每次调剂必须填写理由，操作人、学生、课题、理由全部写入只追加审计日志，不可篡改。</p>
                 <span class="feature-tag">可追溯</span>
             </div>
             <div class="feature-card glass reveal reveal-delay-2">
                 <div class="feature-icon feature-icon--rose">⚖️</div>
-                <h3>申诉与仲裁</h3>
-                <p>结果公示后学生可提交申诉，管理员调取审计日志进行裁决，裁决结论公开可见。</p>
+                <h3>实名/匿名申诉仲裁</h3>
+                <p>学生可勾选匿名申诉，管理员端仅显示「匿名」标识，不返回姓名/学号；库中保留真实账号供审计核对。裁决结论公开可见，申诉与裁决同步入审计链路。</p>
                 <span class="feature-tag">争议解决</span>
             </div>
             <div class="feature-card glass reveal reveal-delay-3">
                 <div class="feature-icon feature-icon--indigo">🔧</div>
                 <h3>规则配置化</h3>
-                <p>志愿数量、补选时限、申诉时长等参数通过后台配置调整，改规则不改代码。</p>
+                <p>志愿数量(3~5)、补选时长、申诉时长、匹配模式(年级/普通)、接入审批开关等全部通过配置表调整，改规则不改代码，重启保持设置。</p>
                 <span class="feature-tag">灵活可配</span>
+            </div>
+            <div class="feature-card glass reveal">
+                <div class="feature-icon feature-icon--teal">📊</div>
+                <h3>竞争度可视化与排序</h3>
+                <p>题库大厅实时显示热门(≥100%红)、一般(50~100%黄)、冷门(<50%蓝)三级徽章及具体报名率。支持默认、热度降序、冷度优先、剩余名额多优先四种排序，辅助学生科学决策。</p>
+                <span class="feature-tag">决策辅助</span>
+            </div>
+            <div class="feature-card glass reveal reveal-delay-1">
+                <div class="feature-icon feature-icon--blue">📝</div>
+                <h3>已修课题评价</h3>
+                <p>仅有已修记录的学生可对课题发表/修改评价(一生一题一评)，后端二次核验资格。评价展示作者姓名与年级，为后续届次选题提供真实参考，打破经验断层。</p>
+                <span class="feature-tag">已修评价</span>
+            </div>
+            <div class="feature-card glass reveal reveal-delay-2">
+                <div class="feature-icon feature-icon--purple">📱</div>
+                <h3>手机微信扫码零门槛</h3>
+                <p>主机面板本地生成二维码(内置编码库，无需联网)，指向登录入口。支持放大投影、保存图片贴群/PPT、多网卡地址一键切换。同学扫码即用，无需装 App、无需配置。</p>
+                <span class="feature-tag">零配置入网</span>
             </div>
         </div>
     </div>
@@ -915,22 +1058,23 @@
             <div class="section-eyebrow">Matching Pipeline</div>
             <h2 class="section-title">三轮渐进式匹配</h2>
             <p class="section-desc">
-                每一轮都有明确的进入条件和退出条件，逐层兜底，不留“无解”学生。
+                每一轮都有明确的进入条件和退出条件，逐层兜底，不留“无解”学生。支持年级优先/普通两种模式，管理员可在生成序号前自由切换。
             </p>
         </div>
         <div class="rounds">
             <div class="round-card glass reveal">
                 <div class="round-badge round-badge--1">1</div>
                 <div class="round-body">
-                    <h3>志愿匹配 · 按档位统一处理</h3>
+                    <h3>第一轮 · 志愿分档统一匹配</h3>
                     <p>
-                        从第一志愿到最后一志愿逐档处理。对每个仍有名额的课题，
-                        取该档位填报此题且未被录取的学生，按随机序号升序录取至名额满。
-                        一轮结束后自动锁定志愿窗口。
+                        从第一志愿到最后一志愿逐档处理。对每个仍有名额的课题，取该档位填报此题且未被录取的学生，
+                        <strong>年级优先模式</strong>下按「年级降序（大四>大三>大二>大一）→ 同年级随机序号升序」录取；
+                        <strong>普通模式</strong>下仅按随机序号升序录取。录满即止，不预留。一轮结束后自动锁定志愿窗口。
                     </p>
                     <div class="round-chips">
                         <span class="round-chip">志愿顺序 = 优先级</span>
-                        <span class="round-chip">同档按序号升序</span>
+                        <span class="round-chip">年级优先/普通可切换</span>
+                        <span class="round-chip">同档统一规则</span>
                         <span class="round-chip">自动锁窗</span>
                         <span class="round-chip">结果立即公示</span>
                     </div>
@@ -939,14 +1083,16 @@
             <div class="round-card glass reveal reveal-delay-1">
                 <div class="round-badge round-badge--2">2</div>
                 <div class="round-body">
-                    <h3>按序补选 · 实时排队</h3>
+                    <h3>第二轮 · 按序限时补选</h3>
                     <p>
-                        第一轮未匹配的学生按随机序号排队，依次获得限时补选机会。
-                        可以选择剩余名额中的课题，也可以放弃本轮。超时未操作自动跳过并顺延。
+                        第一轮未匹配的学生进入补选队列：年级优先模式按「年级降序、随机序号升序」，普通模式仅按随机序号升序。
+                        每次仅允许队首学生操作，默认限时 300 秒。可选择剩余名额课题（PICK）、放弃本轮（SKIP）或超时自动顺延。
+                        每次操作写入审计日志，队列实时刷新，前端倒计时同步。
                     </p>
                     <div class="round-chips">
-                        <span class="round-chip">随机序号排队</span>
-                        <span class="round-chip">限时选择</span>
+                        <span class="round-chip">年级+序号双重排序</span>
+                        <span class="round-chip">限时 300 秒/人</span>
+                        <span class="round-chip">PICK/SKIP/TIMEOUT</span>
                         <span class="round-chip">超时自动顺延</span>
                         <span class="round-chip">实时状态可见</span>
                     </div>
@@ -955,18 +1101,65 @@
             <div class="round-card glass reveal reveal-delay-2">
                 <div class="round-badge round-badge--3">3</div>
                 <div class="round-body">
-                    <h3>人工调剂 · 兜底与留痕</h3>
+                    <h3>第三轮 · 人工调剂兜底</h3>
                     <p>
-                        对第一、二轮仍未匹配的学生，教师可将学生调剂到自己名下仍有名额的课题，
-                        管理员可操作任意课题。调剂理由和操作人一并写入审计日志。
+                        对第一、二轮仍未匹配的学生，教师可将学生调剂到<strong>自己名下</strong>仍有名额的课题，
+                        管理员可调剂到<strong>任意</strong>有余量课题。必须填写调剂理由；操作人、学生、课题、理由全部写入只追加审计日志。
+                        已匹配学生不可重复调剂。调剂结果即时生效并公示。
                     </p>
                     <div class="round-chips">
                         <span class="round-chip">教师限自己课题</span>
                         <span class="round-chip">管理员全量权限</span>
-                        <span class="round-chip">调剂理由留痕</span>
-                        <span class="round-chip">审计可查</span>
+                        <span class="round-chip">调剂理由必填</span>
+                        <span class="round-chip">审计全留痕</span>
+                        <span class="round-chip">结果即时生效</span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 创新设计 ==================== -->
+<section id="innovations" style="background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.3) 100%);">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="section-eyebrow">Innovations</div>
+            <h2 class="section-title">六大创新设计，重新定义课程选题公平性</h2>
+            <p class="section-desc">
+                从算法、流程、审计、部署、规则、体验六个维度，系统性解决选题场景的核心痛点。
+            </p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card glass reveal">
+                <div class="feature-icon feature-icon--blue">🔢</div>
+                <h3>公开种子 + 确定性洗牌</h3>
+                <p>同一份学生名单 + 同一公开种子 → 任何人可离线复现同一随机序号。Fisher-Yates 算法保证均匀分布，种子与序号公开公示，全程可复核、可重放。</p>
+            </div>
+            <div class="feature-card glass reveal reveal-delay-1">
+                <div class="feature-icon feature-icon--purple">🔄</div>
+                <h3>三轮渐进式兜底</h3>
+                <p>志愿匹配 → 按序补选 → 人工调剂，每轮有明确进入/退出条件。未匹配学生层层分流，最终无「无解」学生，流程在异常情况下也不会卡死。</p>
+            </div>
+            <div class="feature-card glass reveal reveal-delay-2">
+                <div class="feature-icon feature-icon--green">📜</div>
+                <h3>只追加审计日志</h3>
+                <p>关键操作（注册、志愿、序号、三轮匹配、配置变更、联机审批、申诉裁决）仅提供追加接口，无修改/删除。申诉时可调取完整证据链，结果经得起追问。</p>
+            </div>
+            <div class="feature-card glass reveal">
+                <div class="feature-icon feature-icon--amber">🏠</div>
+                <h3>局域网零配置自托管</h3>
+                <p>主机双击启动脚本一键运行；同学双击客户端启动器自动扫描发现，或微信扫码；无需云服务器、无需数据库配置、同学无需安装任何环境，教室/宿舍局域网即可用。</p>
+            </div>
+            <div class="feature-card glass reveal reveal-delay-1">
+                <div class="feature-icon feature-icon--rose">⚙️</div>
+                <h3>规则配置化 + 模式可切换</h3>
+                <p>志愿数、补选时限、申诉时长、匹配模式(年级优先/普通)、接入审批全在配置表。切换模式不改序号，仅影响后续匹配排序，一套系统适配毕设、选修课、社团招新等不同场景。</p>
+            </div>
+            <div class="feature-card glass reveal reveal-delay-2">
+                <div class="feature-icon feature-icon--indigo">🕵️</div>
+                <h3>匿名表达 + 已修评价</h3>
+                <p>匿名申诉对管理员列表脱敏（仅显示「匿名」），库中保留真实账号供审计核对；已修评价由服务端核验资格，一生一题一评可修改。既保护表达意愿，又不破坏追溯性，打破经验断层。</p>
             </div>
         </div>
     </div>
@@ -976,10 +1169,10 @@
 <section id="roles">
     <div class="container">
         <div class="section-head reveal">
-            <div class="section-eyebrow">Roles</div>
+            <div class="section-eyebrow">Roles & Permissions</div>
             <h2 class="section-title">三种角色，各司其职</h2>
             <p class="section-desc">
-                学生填志愿，教师出题与调剂，管理员控制流程与仲裁。
+                学生填志愿/补选/申诉/评价，教师出题/看志愿/调剂，管理员控流程/仲裁/审计/配置。主机联机管理仅本机可见。
             </p>
         </div>
         <div class="role-grid">
@@ -992,11 +1185,11 @@
                     </div>
                 </div>
                 <ul class="role-list">
-                    <li>浏览题库大厅，按教师 / 难度 / 关键词筛选课题</li>
-                    <li>在志愿窗口期内填报和修改志愿，调整优先顺序</li>
-                    <li>查看自己的志愿状态和匹配结果</li>
-                    <li>第二轮补选时按序号限时选择剩余课题</li>
-                    <li>结果公示后提交申诉并查看仲裁结论</li>
+                    <li>「总览与题库」：搜索课题、查看竞争度徽章、四种排序、点击卡片查看详情与评论区</li>
+                    <li>「志愿与选题结果」：填报/修改 3~5 个志愿（拖拽排序）、查看匹配结果与轮次来源</li>
+                    <li>「按序补选」：第二轮按年级+序号排队，限时 PICK/SKIP 剩余名额</li>
+                    <li>「结果申诉」：申诉期内提交实名/匿名申诉，查看裁决结论与申诉类型标识</li>
+                    <li>「已修课题」：查看自己的已修记录，在对应课题评论区发表/修改评价</li>
                 </ul>
             </div>
             <div class="role-card glass role-card--teacher reveal reveal-delay-1">
@@ -1008,11 +1201,10 @@
                     </div>
                 </div>
                 <ul class="role-list">
-                    <li>发布自建课题（基础课题由管理员维护）</li>
-                    <li>查看选自己课题的学生志愿与匹配状态</li>
-                    <li>关闭自建课题（已有学生填报的不可关闭）</li>
-                    <li>第三轮人工调剂：将未匹配学生调剂到自己名下有余量的课题</li>
-                    <li>查看与自身课题相关的申诉列表</li>
+                    <li>「总览与我的课题」：查看系统统计，发布/关闭自建课题（基础课题不可动、已有学生填报的不可关）</li>
+                    <li>「学生志愿」：查看选自己课题的学生志愿与匹配状态</li>
+                    <li>「第三轮调剂」：将未匹配学生调剂到自己名下有余量的课题，填写理由自动入审计</li>
+                    <li>可查看随机序号、匹配结果、审计日志（只读）</li>
                 </ul>
             </div>
             <div class="role-card glass role-card--admin reveal reveal-delay-2">
@@ -1024,67 +1216,82 @@
                     </div>
                 </div>
                 <ul class="role-list">
-                    <li>管理题库：创建基础课题、调整容量与开放状态</li>
-                    <li>生成并公示随机序号（可指定公开种子）</li>
-                    <li>控制轮次：锁窗、执行第一轮、开放第二轮、开关申诉期</li>
-                    <li>查看全量匹配结果、审计日志和用户列表</li>
-                    <li>裁决学生申诉，调整系统规则参数</li>
+                    <li>「总览、配置与题库」：调整志愿数/补选时限/申诉时长/匹配模式/接入审批，创建基础/自建课题，调整容量与状态</li>
+                    <li>「随机序号与轮次控制」：生成/公示随机序号（可指定种子），锁窗、执行第一轮、开放第二轮、开关申诉期</li>
+                    <li>「匹配结果」「申诉处理」「审计日志」「用户管理」：全量只读与仲裁权限</li>
+                    <li>匿名申诉列表仅显示「匿名」标识，实名显示完整信息；裁决结论公开</li>
+                    <li>「主机联机管理」：分享地址、展开二维码、批准/拒绝/断开设备、切换审批开关</li>
                 </ul>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ==================== 技术栈 ==================== -->
+<!-- ==================== 技术架构 ==================== -->
 <section id="stack">
     <div class="container">
         <div class="section-head reveal">
-            <div class="section-eyebrow">Tech Stack</div>
-            <h2 class="section-title">轻量、自托管、零外部依赖</h2>
+            <div class="section-eyebrow">Architecture</div>
+            <h2 class="section-title">轻量的局域网自托管架构</h2>
             <p class="section-desc">
-                单服务同时托管 API 和前端，主机只需双击一个脚本即可启动。
+                单服务同时托管 API 与前端，主机只需双击一个脚本即可启动。零云依赖、零数据库配置、零构建步骤。
             </p>
         </div>
         <div class="stack-grid">
             <div class="stack-item glass reveal">
                 <div class="stack-icon">🐍</div>
                 <strong>FastAPI</strong>
-                <span>异步 API 框架</span>
+                <span>异步 API 框架，自带 OpenAPI 文档</span>
             </div>
             <div class="stack-item glass reveal reveal-delay-1">
                 <div class="stack-icon">🗄️</div>
-                <strong>SQLAlchemy + SQLite</strong>
-                <span>ORM · 零配置数据库</span>
+                <strong>SQLAlchemy 2.0 + SQLite</strong>
+                <span>ORM 模型清晰，单文件数据库，零额外服务</span>
             </div>
             <div class="stack-item glass reveal reveal-delay-2">
                 <div class="stack-icon">🎨</div>
-                <strong>原生 JS + Tailwind</strong>
-                <span>ES Module · CDN 引入</span>
+                <strong>原生 JS ES Module + Tailwind CSS</strong>
+                <span>无构建步骤，后端直接托管，CDN 引入</span>
             </div>
             <div class="stack-item glass reveal reveal-delay-3">
                 <div class="stack-icon">🔗</div>
-                <strong>局域网联机</strong>
-                <span>内存令牌 · 审批 · 心跳</span>
+                <strong>局域网联机中间件</strong>
+                <span>内存令牌、申请审批、心跳保活、IPv4 优先</span>
             </div>
             <div class="stack-item glass reveal">
                 <div class="stack-icon">🧮</div>
-                <strong>Fisher-Yates</strong>
-                <span>确定性洗牌算法</span>
+                <strong>Fisher-Yates 确定性洗牌</strong>
+                <span>公开种子初始化，同一输入必然同一输出</span>
             </div>
             <div class="stack-item glass reveal reveal-delay-1">
                 <div class="stack-icon">🔒</div>
                 <strong>加盐 SHA-256</strong>
-                <span>密码存储</span>
+                <span>密码哈希存储，Bearer Token 账号会话</span>
             </div>
             <div class="stack-item glass reveal reveal-delay-2">
                 <div class="stack-icon">📜</div>
                 <strong>只追加审计日志</strong>
-                <span>关键操作全留痕</span>
+                <span>关键操作全留痕，无修改/删除接口</span>
             </div>
             <div class="stack-item glass reveal reveal-delay-3">
+                <div class="stack-icon">📱</div>
+                <strong>前端离线二维码生成</strong>
+                <span>内置编码库 (MIT)，无需联网，支持放大/保存/切换网卡</span>
+            </div>
+            <div class="stack-item glass reveal">
                 <div class="stack-icon">🪟</div>
-                <strong>PowerShell 启动器</strong>
-                <span>局域网自动发现主机</span>
+                <strong>PowerShell 客户端启动器</strong>
+                <span>扫描 /24 网段，校验接口，自动打开登录页</span>
+            </div>
+            <div class="stack-item glass reveal reveal-delay-1">
+                <div class="stack-icon">🧪</div>
+                <strong>四层测试体系</strong>
+                <span>单元 + ASGI 集成 + 真实服务冒烟 + 无头浏览器业务验证</span>
+            </div>
+            <div class="stack-item glass reveal reveal-delay-2">
+                <div class="stack-icon">📦</div>
+                <strong>双击即用启动脚本</strong>
+                <span>主机启动 / 客户端发现 / 防火墙放行 / PowerShell 核心</span>
             </div>
         </div>
     </div>
@@ -1097,32 +1304,133 @@
             <div class="section-eyebrow">LAN Mode</div>
             <h2 class="section-title">一台电脑启动，全班同时使用</h2>
             <p class="section-desc">
-                主机运行后端，同学在同一局域网打开地址申请接入，主机审批后即可使用。
+                主机运行后端监听 0.0.0.0:8000，同学在同一局域网通过三种方式零门槛接入。
             </p>
         </div>
         <div class="lan-wrap">
             <div class="lan-card glass reveal">
-                <h3>🖥️ 主机端</h3>
-                <p>双击启动脚本后，控制台会打印可分享的局域网地址。</p>
+                <h3>🖥️ 主机端操作</h3>
+                <p>双击启动脚本后，控制台打印可分享的局域网地址：</p>
                 <div class="lan-address">http://192.168.x.x:8000/</div>
-                <p style="font-size:13px; margin-bottom:0;">
-                    在页面顶部「主机联机管理」中查看待审批申请、在线设备，
-                    并可一键复制分享地址。需要放行防火墙时运行配套的防火墙脚本。
+                <p style="font-size:13px; margin-bottom:16px;">
+                    左侧导航「主机联机管理」可：复制分享地址、查看待审批申请与在线设备、批准/拒绝/断开设备、切换「接入审批」开关（关闭后局域网设备无需审批直接登录）。
+                </p>
+                <h4 style="font-size:14px; font-weight:700; margin-bottom:8px;">📱 手机微信扫码入口</h4>
+                <p style="font-size:13px; color:var(--text-secondary); margin-bottom:0;">
+                    展开面板显示二维码（前端本地生成，指向登录入口）。支持<strong>放大投影</strong>给全班扫、<strong>保存图片</strong>贴班级群/PPT、多网卡地址<strong>一键切换</strong>（虚拟机/热点/Wi-Fi网卡）。微信扫码点「继续访问」即可弹出登录框。
                 </p>
             </div>
             <div class="lan-card glass reveal reveal-delay-1">
-                <h3>📱 同学端</h3>
-                <p>在同一局域网内，按以下步骤接入：</p>
+                <h3>📱 同学端三种接入方式</h3>
                 <ol class="lan-steps">
-                    <li>打开浏览器，输入主机分享的局域网地址</li>
-                    <li>在联机弹窗中填写称呼并提交申请</li>
-                    <li>等待主机在「主机联机管理」中批准</li>
-                    <li>批准后自动获得令牌，直接登录使用</li>
+                    <li><strong>手机微信扫码</strong>：扫主机面板二维码 → 点「继续访问」 → 弹出登录框 → 账号密码登录</li>
+                    <li><strong>双击客户端启动器</strong>：自动扫描本机 /24 网段 8000 端口，校验接口后打开登录页（无需装 Python）</li>
+                    <li><strong>浏览器直接打开</strong>：输入主机分享的 <code>http://IP:8000/</code>，窄屏自动适配导航在上</li>
                 </ol>
                 <p style="font-size:12.5px; margin-top:16px; margin-bottom:0; color:var(--text-secondary);">
-                    也可以双击「连接主机.bat」，自动扫描局域网并打开正确的主机页面。
+                    若主机开启「接入审批」（默认开启），同学先点侧边栏底部「联机状态」填写称呼申请，主机批准后自动获得令牌接入；
+                    关闭审批后可直接用账号密码登录。本机(127.0.0.1/局域网IP)自动放行无需审批。
                 </p>
             </div>
+        </div>
+        <div style="margin-top: 32px;">
+            <div class="glass reveal" style="padding: 24px; border-radius: var(--radius-md);">
+                <h3 style="font-size:16px; font-weight:700; margin-bottom:12px;">🔧 连不上时的排查步骤</h3>
+                <ol style="display:grid; gap:8px; font-size:13.5px; color:var(--text-secondary); padding-left:20px;">
+                    <li>确认两台设备在同一局域网（同一 Wi-Fi，未连访客网络）</li>
+                    <li>检查地址是否抄错、主机 8000 端口是否被占用</li>
+                    <li>主机右键「以管理员身份运行」防火墙放行脚本，或在 Windows 防火墙允许 Python 通过专用网络</li>
+                    <li>路由器若开启「AP 隔离/无线隔离」需关闭，否则设备间无法互访</li>
+                    <li>自动搜索找不到时，在启动器手动输入主机地址，或直接浏览器打开主机窗口显示的地址</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 演示体验 ==================== -->
+<section id="demo" style="background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.3) 100%);">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="section-eyebrow">Demo</div>
+            <h2 class="section-title">开箱即用的演示环境</h2>
+            <p class="section-desc">
+                首次启动自动初始化数据库并创建完整演示数据：基础课题、多年级学生、教师账号、管理员账号、预置评价与已修记录，无需手动录入即可体验完整流程。
+            </p>
+        </div>
+        <div class="glass reveal" style="padding: 28px; border-radius: var(--radius-lg); overflow-x: auto;">
+            <table class="demo-table">
+                <thead>
+                    <tr>
+                        <th>角色</th>
+                        <th>账号</th>
+                        <th>密码</th>
+                        <th>备注</th>
+                        <th>年级</th>
+                        <th>已修课题</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:600; color:var(--amber);">管理员</td>
+                        <td><code>admin</code></td>
+                        <td><code>admin123</code></td>
+                        <td>系统管理员</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3" style="font-weight:600; color:var(--purple);">教师</td>
+                        <td><code>t001</code></td>
+                        <td rowspan="3"><code>123456</code></td>
+                        <td>张老师</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><code>t002</code></td>
+                        <td>李老师</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><code>t003</code></td>
+                        <td>王老师</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4" style="font-weight:600; color:var(--blue);">学生</td>
+                        <td><code>s001</code></td>
+                        <td rowspan="4"><code>123456</code></td>
+                        <td>学生甲</td>
+                        <td>大一</td>
+                        <td>0 门</td>
+                    </tr>
+                    <tr>
+                        <td><code>s002</code></td>
+                        <td>学生乙</td>
+                        <td>大二</td>
+                        <td>图书管理系统（Web）</td>
+                    </tr>
+                    <tr>
+                        <td><code>s003</code></td>
+                        <td>学生丙</td>
+                        <td>大三</td>
+                        <td>图书管理系统（Web）、在线考试系统</td>
+                    </tr>
+                    <tr>
+                        <td><code>s004</code></td>
+                        <td>学生丁</td>
+                        <td>大四</td>
+                        <td>图书管理系统（Web）、在线考试系统、校园二手交易平台</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top:16px; font-size:12.5px; color:var(--text-secondary);">
+                💡 <strong>演示数据说明</strong>：系统为不同学生预置了已修记录与对应评价。低年级学生可查看高年级学生的评价作为参考；有已修记录的学生可在对应课题评论区修改自己的评价。
+                演示用随机种子生成的序号展示了年级优先模式下「序号靠后的高年级学生仍可能先于序号靠前的低年级学生录取」的效果。
+            </p>
         </div>
     </div>
 </section>
@@ -1130,9 +1438,9 @@
 <!-- ==================== Footer ==================== -->
 <footer>
     <div class="container">
-        <p>© 2026 学生选题系统 · 软件工程实践课程设计</p>
+        <p>学生选题系统 · 软件工程实践课程设计</p>
         <p style="margin-top:8px; font-size:12px; opacity:0.7;">
-            公开种子 · 只追加审计 · 三轮兜底 · 局域网自托管
+            公开种子 · 年级优先可切换 · 三轮兜底 · 匿名申诉 · 已修评价 · 竞争度排序 · 只追加审计 · 局域网自托管 · 双击即用
         </p>
     </div>
 </footer>
